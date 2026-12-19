@@ -1,0 +1,32 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>404Till — Private Merchant Checkout on BNB Chain</title>
+<style>body{font-family:system-ui;background:#0b0f14;color:#e8eef4;margin:0;padding:24px;max-width:880px;margin:auto}h1{font-size:42px;margin:8px 0}.gold{color:#f0b90b}.card{background:#131a22;border:1px solid #33475c;border-radius:16px;padding:18px;margin:14px 0}input,button{font-size:17px;padding:12px;border-radius:10px;border:1px solid #33475c;background:#0b0f14;color:#e8eef4;width:100%;box-sizing:border-box}button{background:#f0b90b;color:#111;font-weight:700;cursor:pointer;margin-top:10px}pre{white-space:pre-wrap;word-break:break-word;background:#0b0f14;padding:14px;border-radius:10px;overflow:auto}.warn{color:#ffd76a}small{color:#9fb3c8}</style></head>
+<body>
+<div class="gold">BNB PRIVACY HACKATHON · PRIVACY POOLS TRACK</div>
+<h1>404Till</h1>
+<p>Private merchant checkout on BNB Chain via <b>Privacy Pools v2</b>. Customer pays an invoice with <code>depositFor</code> — the note is created blindly for the merchant. No public customer→merchant link, ASP-screened for compliance, idle till balance sweeps to ppUSDT yield.</p>
+<div class="card">
+<label>Invoice instruction</label>
+<input id="inv" value="invoice 25 FDUSD for kopi-001">
+<label style="display:block;margin-top:12px">Merchant noteAddressHash (blind recipient id, optional)</label>
+<input id="hash" placeholder="0x + 64 hex — leave empty to see registration warning">
+<button id="go">Build checkout plan (dry-run)</button>
+<small>Dry-run only: no wallet, no broadcast, no funds move. Execution needs Privacy Pools v2 SDK early access + funded wallet.</small>
+</div>
+<div class="card"><h3>Plan</h3><div id="warn" class="warn"></div><pre id="out">Press the button.</pre></div>
+<div class="card"><h3>Contracts (BNB Chain, chainId 56)</h3><pre id="contracts"></pre></div>
+<script type="module">
+import { parseInvoice, buildCheckoutPlan, receiptCommitment, CONTRACTS } from "./lib.mjs";
+document.getElementById("contracts").textContent = Object.entries(CONTRACTS).map(([k,v])=>k+" "+v).join("\n");
+document.getElementById("go").onclick = async () => {
+  const out = document.getElementById("out"), warn = document.getElementById("warn");
+  try {
+    const inv = parseInvoice(document.getElementById("inv").value);
+    const hash = document.getElementById("hash").value.trim() || undefined;
+    const plan = buildCheckoutPlan({ ...inv, merchantNoteAddressHash: hash });
+    plan.receiptCommitment = await receiptCommitment({ ...inv, merchantNoteAddressHash: hash });
+    warn.textContent = plan.warnings.join(" · ");
+    out.textContent = JSON.stringify(plan, null, 2);
+  } catch (e) { warn.textContent = ""; out.textContent = "⚠ " + e.message; }
+};
+</script></body></html>

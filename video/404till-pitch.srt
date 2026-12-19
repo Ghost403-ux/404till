@@ -1,0 +1,23 @@
+1
+00:00:00,000 --> 00:00:13,167
+A cafe that accepts crypto publishes its whole till. Every customer, every amount, every supplier payment, on a public explorer, forever. 404Till fixes checkout on BNB Chain.
+
+2
+00:00:13,167 --> 00:00:23,933
+The customer pays an invoice through Privacy Pools version two. DepositFor creates a note blindly for the merchant. No public link between customer and cafe.
+
+3
+00:00:23,933 --> 00:00:36,333
+This is not a mixer free for all. The association set provider screens every deposit. Attested notes become spendable. Rejected deposits are recoverable through ragequit.
+
+4
+00:00:36,333 --> 00:00:46,267
+Idle balance does not sit public. Above fifty dollars, the till sweeps into ppUSDT yield shares, then spends privately in pool to pay suppliers.
+
+5
+00:00:46,267 --> 00:01:00,100
+This demo is a dry run. Type an invoice, get the exact SDK plan and live BNB Chain contract addresses, code verified on chain. Ten of ten tests pass. No funds move.
+
+6
+00:01:00,100 --> 00:01:12,767
+Private merchant checkout with compliance and yield, built on Privacy Pools version two for BNB Chain. Roadmap: QR checkout, supplier batches, multi outlet tills. Thank you for watching.
